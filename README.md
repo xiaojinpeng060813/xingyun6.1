@@ -31,7 +31,8 @@
 - 手机「我的」→「设置与管理」→「把玩振动」，先选「适中」，点「试一试振动」。正常路径是三次渐弱的短振。切到「关闭」再试，之后选「强烈」或拖动强度条进行对照。锁屏盘动水晶时机身反馈比首页更明显。
 - 诊断区显示系统报告的马达、振幅能力、权限、触感设置与媒体音量。**已发送试振只表示软件发出请求**。若手里仍没有感觉，检查 vivo 系统「声音与振动」里的触感开关与强度，再试「改用系统按键触感」。此模式由系统决定力度，可能只有一次反馈。手机马达负责触感，蓝牙耳机负责音频。
 - 打开把玩沙沙声，取消应用静音，调高应用音量和手机的媒体音量，点「试听沙沙声」。先外放，再连接耳机重试。请在蓝牙设置中开启该耳机的媒体音频，确认音乐能从耳机播放。系统音频输出设备由 Android 决定。
-- 双击勋章直接打开空的数字键盘。点数字才会录入，只有一个「解锁」按钮。未设锁屏密码则直接进入。试着从右上往左下拖，观察水晶前后两面、侧边和松手回正。
+- 切到后台时页面立即被勋章遮住。已解锁的同一账号在离开后 **两分钟内双击勋章**，免输锁屏密码并回到原页面。满两分钟、主动锁屏或应用重启后，已设置密码的用户需要重新验证。未设锁屏密码时双击直接进入。主动退出账号仍须重新登录。
+- 锁屏键盘左下角「清空」删除全部已输入数字，右下角箭头只删一位。出生日期支持上下滑动、轻点、鼠标拖动和方向键。选定后轻振一次，可在设置里关闭振动。
 
 ## 连接有问题时
 
@@ -54,7 +55,7 @@
 
 ## English quick start
 
-Extract the entire Windows ZIP and open **Nebula-Studio.exe**. Set a new password for admin with at least ten characters. Open Devices → Connect device. Keep the computer and phone on the same trusted private Wi-Fi. Install the APK, activate the app, choose Pair Studio, scan the code, then register a regular test account. Open Profile → Feedback and send a message. Reply in Studio. The standalone Studio HTML contains simulated data only. To stop the local service, use the system page in Studio. Keep backend/state private.
+Extract the entire Windows ZIP and open **Nebula-Studio.exe**. Set a new password for admin with at least ten characters. Open Devices → Connect device. Keep the computer and phone on the same trusted private Wi-Fi. Install the APK, activate the app, choose Pair Studio, scan the code, then register a regular test account. Open Profile → Feedback and send a message. Reply in Studio. The standalone Studio HTML contains simulated data only. To stop the local service, use the system page in Studio. Keep backend/state private. Double-tap the emblem within two minutes of leaving an unlocked session to resume without typing the PIN. Manual locking, restarting or reaching two minutes requires the PIN if configured.
 
 ## 源码重建
 

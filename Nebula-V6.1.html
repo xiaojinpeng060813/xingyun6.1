@@ -2666,9 +2666,34 @@ body.secured43 #veil43:after{content:"";pointer-events:none;position:fixed;inset
 .error60,.invalid60{color:#ff6479!important;text-align:left;font-size:14px!important;font-weight:650;margin:2px 0 8px!important}
 .loginMessage:empty,#pinError43:empty{display:none}
 .birth60{margin:12px 0;font-size:13px;color:#cdd9ea}
-.wheels60{display:grid;grid-template-columns:repeat(3,1fr) 1.25fr;gap:2px;font-size:12px;margin-top:9px;text-align:center}
-.wheels60 [role]{margin-top:5px;padding-block:34px;scroll-padding:0;box-sizing:border-box;height:102px;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-y;background:linear-gradient(transparent 33.3%,#99d7fc20 33.3% 66.6%,transparent 66.6%);border-radius:10px;mask-image:linear-gradient(transparent,black 38% 62%,transparent)}
-.wheels60 [role] div{cursor:pointer;scroll-snap-align:center;color:#98acc2;line-height:34px;font-size:14px;height:34px}.wheels60 [role] .chosen{color:#fff4d6;font-weight:640}
+.wheels60{
+ --step:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.32fr);
+ gap:2px;position:relative;isolation:isolate;text-align:center;
+ font-size:12px;line-height:18px;font-variant-numeric:tabular-nums;
+ margin-top:9px;padding:8px 5px 4px;border-radius:17px;color:#c8d5e7;
+ background:linear-gradient(160deg,#91caff0a,transparent 75%),#09152a45;
+ box-shadow:inset 0 2px 9px #03091645,inset 0 0 0 1px #cadaff12,0 3px 9px #040b1c22
+}
+.wheels60:before{content:'';position:absolute;inset:auto 6px calc(4px + var(--step));height:var(--step);
+ pointer-events:none;z-index:-1;border-radius:11px;
+ background:linear-gradient(105deg,#9dccff13,#c2e7ff1c 55%,#ffe5a911);
+ box-shadow:0 2px 6px #02061740,inset 0 1px #d3eaff29,inset 0 -1px #b3d6ef12}
+.wheels60 [role]{
+ margin-top:4px;padding-block:var(--step);box-sizing:border-box;height:calc(3 * var(--step));cursor:grab;
+ overflow-y:auto;overflow-anchor:none;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;
+ touch-action:pan-y;user-select:none;-webkit-user-select:none;outline-offset:-1px;border-radius:10px;
+ mask-image:linear-gradient(transparent,#0009 17%,#000 36% 64%,#0009 83%,transparent);
+ -webkit-mask-image:linear-gradient(transparent,#0009 17%,#000 36% 64%,#0009 83%,transparent)
+}
+.wheels60 [role].drag61{scroll-snap-type:none;cursor:grabbing}
+.wheels60 [role]:focus-visible{outline:1px solid #fedca591}
+.wheels60 [data-val]{height:var(--step);line-height:var(--step);scroll-snap-align:center;color:#bbcbde;font-size:14px}
+.wheels60 [data-val] span{display:block;pointer-events:none;transform:scale(.96)}
+.wheels60 [data-val].chosen{background:none;box-shadow:none}
+.wheels60 .chosen span{color:#fff1cc;font-weight:620;transform:scale(1.15);text-shadow:0 1px 2px #0008,0 0 10px #ffdc8c38}
+.wheels60 [data-val="-1"] span{font-size:13px}
+@media(prefers-reduced-motion:no-preference){body:not(.still) .wheels60 [data-val] span{transition:transform .12s ease-out,color .1s}}
+@media(max-width:360px){.wheels60 [data-val="-1"] span{font-size:11px}}
 #feedback60 textarea{border:1px solid #e5f2ff35;color:inherit;font:inherit;padding:14px;border-radius:16px;background:#050c2433;width:100%;min-height:110px}.mail60{margin-block:15px;overflow-wrap:anywhere;white-space:pre-wrap}
 .birth60 #zodiacPreview{position:static!important}.wheels60 [role]::-webkit-scrollbar{display:none}
 #entry .field:has([name=confirmPin]){display:grid;gap:6px;text-align:left}
@@ -2755,11 +2780,11 @@ body.secured43 #veil43:after{content:"";pointer-events:none;position:fixed;inset
 .studioPet60 #app header,.studioPet60 #app .dock{visibility:hidden}
 #studioStage{position:fixed;right:10px;top:6px;color:#fff4dc;background:#141f32;border-radius:18px;font-size:14px;padding:6px 15px;z-index:28}
 </style>
-<style>:root{--top53:35px}
-@media(max-width:700px){:root{--top53:33px}}
-@media(max-height:500px){:root{--top53:30px}}
-#app>header:not(.gateTop) .top .brand{min-width:54px;gap:4px;font-size:7px;letter-spacing:.17em;padding-inline:2px}
-#app>header:not(.gateTop) .brand img{width:9px;height:9px}
+<style>html:root{--top53:37px}
+@media(max-width:700px){html:root{--top53:35px}}
+@media(max-height:500px){html:root{--top53:32px}}
+#app>header:not(.gateTop) .top .brand{min-width:65px;gap:5px;font-size:9px;letter-spacing:.17em;padding-inline:2px}
+#app>header:not(.gateTop) .brand img{width:12px;height:12px}
 #app>header .right{gap:3px}#app>header .iconBtn svg,.device42 svg:first-child{width:16px;height:16px}
 #app>header .iconBtn{padding-block:0}
 #app .device42{gap:7px;align-items:center}
@@ -2774,9 +2799,6 @@ body:not(.still) [data-act=sky60] svg{animation:flicker61 2.45s ease-in-out infi
 body :is(button,.etchedCard){transition:scale .14s ease-out,filter .15s,background-color .14s}
 body button.touch61,body .etchedCard.touch61{scale:.973!important;filter:brightness(1.24) drop-shadow(0 0 7px #ffeab122);transition-duration:65ms}
 }
-#enterPin43 .pad60 [data-tap="✓"]{display:none}
-#enterPin43 .pad60 [data-tap="←"]{grid-row:4;grid-column:3}
-#enterPin43 .pad60 [data-tap="0"]{grid-row:4;grid-column:2}
 #enterPin43 .pad60{gap:8px 17px;margin:10px auto 20px}
 #enterPin43 .pad60 button{font:440 23px CloudInter,system-ui;border-radius:32px;height:clamp(40px,7dvh,58px);background:#c5e1ff10;border-color:#bfdfff13;touch-action:manipulation}
 #enterPin43 .pad60 button:active{background:#c7e9ff35}
@@ -2788,6 +2810,12 @@ body button.touch61,body .etchedCard.touch61{scale:.973!important;filter:brightn
 #pair61{border:1px solid #8aa2ce50;background:#101f34;color:#e8efff;max-width:min(420px,92vw);width:100%;border-radius:25px;padding:22px;max-height:92dvh;overflow:auto}
 #pair61::backdrop{background:#03091bed}#pair61 h2{font-size:21px;color:#f9d795}#pair61 input{display:block;width:100%;margin:5px auto 0;border:1px solid #cadbff44;background:#ffffff0a;border-radius:13px;padding:10px;color:white;font-size:16px}#pair61 video{max-width:100%;max-height:45dvh;margin:auto}
 #dismiss61{font-size:26px;min-width:40px}#pair61 label{color:#b4c4da;font-size:14px}#pair61 [hidden]{display:none!important}
+
+#enterPin43 .pad60 button[data-tap=clear]{font-size:15px;font-weight:520;color:#efd7ac;letter-spacing:.03em}
+#enterPin43 .pad60 button[data-tap="←"]{color:#eee2c9}
+#app #view53[data-page="2"] .sectionHead{margin-bottom:clamp(4px,.78dvh,10px)}
+#app #view53[data-page="2"] .pCard{margin-top:clamp(4px,.78dvh,10px);padding-top:8px}
+@media(max-height:700px){#app #view53[data-page="2"] .pCard{padding-top:5px}}
 </style><script>(function webpackUniversalModuleDefinition(root, factory) {
 	if(typeof exports === 'object' && typeof module === 'object')
 		module.exports = factory();
@@ -13756,8 +13784,8 @@ body.desk #care #clips button{
 }
 body.desk #care #clips button.select{background:rgb(var(--light)/.18);border-color:rgb(var(--light)/.6)}
 @media(hover:hover){
- #top button:hover,#caption button:hover,#top .picker button:hover,#clips button:hover,#actions button:hover{background-color:rgb(var(--light)/.15);border-color:rgb(var(--light)/.45);color:#ffedca}
- #actions button:hover .toy{transform:translateY(-2px) scale(1.07)}
+ #top button:hover,#caption button:hover,#top .picker button:hover,#clips button:hover,#actions button:not(#pat):hover{background-color:rgb(var(--light)/.15);border-color:rgb(var(--light)/.45);color:#ffedca}
+ #actions button:not(#pat):hover .toy{transform:translateY(-2px) scale(1.07)}
  #actions button:active .toy{transform:scale(.9)}
 }
 /* Wide, short windows and phones held sideways. */
@@ -13831,6 +13859,11 @@ body.micro #care #actions .toy{height:15px}
 #care #lv60:after{content:'';position:absolute;inset:-8px}
 body.desk #care #lv60{top:0;left:calc(50% - 42px)}
 #status span b{font-variant-numeric:tabular-nums}
+</style><style>
+#actions #pat{transition:transform .11s ease-out,border-color .1s,color .1s;-webkit-tap-highlight-color:transparent}
+#actions #pat .toy{transition:transform .11s ease-out}
+#actions #pat:active{transition-duration:45ms;transform:scale(.95)}
+#actions #pat:active .toy{transform:scale(.92)}
 </style></head>
 <body data-pet="6"><div id="backdrop"></div>
 <canvas id="stars"></canvas><canvas id="nebula" width="960" height="1152"></canvas>
@@ -22709,6 +22742,7 @@ function enterLocal(id,profile,shield=false){
  if(!persist)toast(t("浏览器不允许保存，记录将在关闭后消失。","Storage disabled. Progress will not persist."))
 }
 function signOut(){
+ away61=null
  if(s.auth60)rpc60("logout").catch(()=>{})
  if(!save() && !confirm(t("仍有本页未保存的内容。确定离开？","Unsaved changes here. Leave?")))return
  try{localStorage.removeItem("nebula.last43")}catch{}
@@ -26413,6 +26447,7 @@ function paintLock43(){
  el.focus({preventScroll:true})
 }
 function lock43(){
+ away61=null
  $(".wordStream")?.cancel53?.()
  if(!activeID||locked43())return
  closeScan61();lockScroll43=offset53();curtain43.hidden=false
@@ -26422,7 +26457,7 @@ function lock43(){
  G5.occluded();guard42()
 }
 function release43(){
- hidePad60()
+ away61=null;hidePad60()
  unlockSerial43++;typed43="";checking43=false
  curtain43.hidden=true;curtain43.innerHTML=""
  document.body.classList.remove("secured43")
@@ -26434,7 +26469,7 @@ function release43(){
 }
 function requestEntry43(){
  if(!locked43()||!$(".jewel43"))return
- if(!s.lockOn)return release43()
+ if(!s.lockOn||canResume61())return release43()
  typed43=""
  curtain43.innerHTML='<form id="enterPin43" class="unlock43" autocomplete="off" novalidate><div class="between">'+
  '<button type="button" data-digit="leave" aria-label="'+t("上一步","Back")+'">'+I("ChevronLeft")+'</button><b>'+t("输入锁屏密码","Enter screen PIN")+'</b>'+I("LockKeyhole",17)+'</div>'+
@@ -26443,7 +26478,7 @@ function requestEntry43(){
  showDigits43()
  const field=$("#lockPin52")
  field.oninput=()=>{field.value=field.value.replace(/[^0-9]/g,"").slice(0,8);showDigits43()}
- prep60();input60=field;pad60.hidden=false;$('#pinStatus52').after(pad60);field.focus({preventScroll:true});fitKeyboard52()
+ prep60();layoutPad61(true);input60=field;pad60.hidden=false;$('#pinStatus52').after(pad60);field.focus({preventScroll:true});fitKeyboard52()
 }
 function showDigits43(msg=""){
  $(".dots43")?.classList.toggle("invalid60",!!msg);if($(".dots43"))$(".dots43").textContent=msg||t("4 至 8 位数字","4 to 8 digits")
@@ -27151,11 +27186,24 @@ async function feedback60(f){
 function prune60(){
  for(const k of ['bookLog','tarotLog','sessions'])s[k]=(s[k]||[]).filter(o=>o.day>=shift(-29))
 }
-function suspend60(){
+// In-memory only. Repeated Android pause/visibility events cannot renew this window.
+let away61=null
+function canResume61(){
+ if(!away61||away61.account!==activeID||!s.lockOn)return false
+ const age=Date.now()-away61.wall
+ const elapsed=(window.NebulaDevice?.elapsed61?.()??performance.now())-away61.tick
+ return age>=0&&age<120000&&elapsed>=0&&elapsed<120000
+}
+function suspend60(nativeTick){
  closeScan61();if(!activeID||preview60)return
  hidePad60()
- if(!locked43())lock43()
- else if($('#enterPin43'))digit43('leave')
+ const native=typeof nativeTick==='number'&&window.NebulaDevice?.elapsed61
+ if(!locked43()){
+  const wall=Date.now(),tick=native?nativeTick:(window.NebulaDevice?.elapsed61?.()??performance.now())
+  lock43()
+  if(s.lockOn&&locked43())away61={account:activeID,wall,tick}
+ }else if($('#enterPin43')){away61=null;digit43('leave')}
+ else if(native&&away61)away61.tick=Math.min(away61.tick,nativeTick)
 }
 window.suspend60=suspend60
 addEventListener('pagehide',suspend60)
@@ -27174,7 +27222,17 @@ function inline60(el,msg){
 let input60=null
 const pad60=document.createElement('div')
 pad60.className='pad60';pad60.hidden=true
-pad60.innerHTML=['1','2','3','4','5','6','7','8','9','←','0','✓'].map(k=>'<button type="button" data-tap="'+k+'" aria-label="'+(k==='←'?'Delete':k==='✓'?'OK':k)+'">'+k+'</button>').join('')
+function layoutPad61(lock){
+ const mode=(lock?'unlock':'form')+s.lang
+ if(pad60.dataset.mode===mode)return
+ pad60.dataset.mode=mode
+ const keys=['1','2','3','4','5','6','7','8','9',...(lock?['clear','0','←']:['←','0','✓'])]
+ pad60.innerHTML=keys.map(k=>{
+  const text=k==='clear'?t('清空','Clear'):k
+  const label=k==='←'?t('删除一位','Delete digit'):k==='✓'?t('确定','OK'):text
+  return '<button type="button" data-tap="'+k+'" aria-label="'+label+'">'+text+'</button>'
+ }).join('')
+}
 let held61
 pad60.onpointerdown=e=>{held61=e.target.closest('button');e.preventDefault()}
 pad60.onpointercancel=()=>held61=null
@@ -27191,7 +27249,8 @@ pad60.onclick=e=>{
   return
  }
  const [i,j]=[el.selectionStart??el.value.length,el.selectionEnd??el.value.length]
- if(k==='←')el.setRangeText('',i===j?Math.max(0,i-1):i,j,'end')
+ if(k==='clear')el.value=''
+ else if(k==='←')el.setRangeText('',i===j?Math.max(0,i-1):i,j,'end')
  else if(i!==j||el.value.length<8)el.setRangeText(k,i,j,'end')
  el.dispatchEvent(new Event('input',{bubbles:true}))
 }
@@ -27213,7 +27272,7 @@ document.addEventListener('focusin',e=>{
  const el=e.target
  if($('#enterPin43'))return
  if(!el.matches('[data-pin60]')){if(!el.closest('.pad60,button'))hidePad60();return}
- input60=el;pad60.hidden=false
+ layoutPad61(false);input60=el;pad60.hidden=false
  const row=el.closest('.field,.gateInput')||$('#pinStatus52')
  row.after(pad60)
  requestAnimationFrame(()=>{pad60.scrollIntoView({block:'nearest'});row.scrollIntoView({block:'nearest'})})
@@ -27227,31 +27286,116 @@ function prep60(){
  root.dataset.ready='1'
  const field=root.querySelector('[name=birth]'),time=root.querySelector('[name=birthTime]'),ws=[...root.querySelectorAll('[role=spinbutton]')]
  const max=today().split('-').map(Number)
- let vals=field.value.split('-').map(Number).concat(time.value?Number(time.value.slice(0,2)):-1)
  const lo=[1901,1,1,-1],fmt=n=>String(n).padStart(2,'0')
- function update(k=-1){
-  if(k>=0)ws.forEach((w,i)=>{vals[i]=Math.round(w.scrollTop/34)+lo[i]})
-  let [y,m]=vals
-  let hi=[max[0],y===max[0]?max[1]:12,y===max[0]&&m===max[1]?max[2]:new Date(y,m,0).getDate(),23]
+ const vals=field.value.split('-').map(Number).concat(time.value?Number(time.value.slice(0,2)):-1)
+ const settled=vals.slice()
+ const step=parseFloat(getComputedStyle(ws[0]).getPropertyValue('--step'))||36
+ const moves=()=>s.motion!==false&&!matchMedia('(prefers-reduced-motion:reduce)').matches
+ function upper(i){
+  if(i===0)return max[0]
+  if(i===1)return vals[0]===max[0]?max[1]:12
+  if(i===2)return vals[0]===max[0]&&vals[1]===max[1]?max[2]:new Date(vals[0],vals[1],0).getDate()
+  return 23
+ }
+ function update(changed=-1){
+  // Reconcile the columns in order so a changed month can safely clamp the day.
   ws.forEach((w,i)=>{
-    if(i===2)hi[2]=y===max[0]&&vals[1]===max[1]?max[2]:new Date(y,vals[1],0).getDate()
-    const v=vals[i];vals[i]=Math.max(lo[i],Math.min(hi[i],v))
-    if(+w.dataset.max!==hi[i]){
-     w.dataset.max=hi[i]
-     w.innerHTML=Array.from({length:hi[i]-lo[i]+1},(_,j)=>'<div data-val="'+(j+lo[i])+'">'+(j+lo[i]===-1?t('未知','Unknown'):fmt(j+lo[i])+(i===3?':00':''))+'</div>').join('')
-    }
-    const p=vals[i]-lo[i]
-    if((k===-1||vals[i]!==v)&&Math.abs(w.scrollTop-p*34)>1)w.scrollTop=p*34
-    w.querySelector('.chosen')?.classList.remove('chosen');w.children[p].classList.add('chosen')
-    w.setAttribute('aria-valuenow',vals[i]);w.setAttribute('aria-valuetext',w.children[p].textContent)
+   const hi=upper(i),rebuild=+w.dataset.max!==hi
+   const old=vals[i]
+   vals[i]=Math.max(lo[i],Math.min(hi,old))
+   if(rebuild){
+    // Automatic corrections (e.g. Feb 29 to 28) must not produce extra pulses.
+    settled[i]=vals[i]
+    w.dataset.max=hi
+    w.setAttribute('aria-valuemin',lo[i]);w.setAttribute('aria-valuemax',hi)
+    w.innerHTML=Array.from({length:hi-lo[i]+1},(_,j)=>{
+     const n=j+lo[i],label=n<0?t('未知','Unknown'):fmt(n)+(i===3?':00':'')
+     return '<div data-val="'+n+'"><span>'+label+'</span></div>'
+    }).join('')
+   }
+   const p=vals[i]-lo[i],item=w.children[p]
+   if(rebuild||old!==vals[i]||changed===i)w.scrollTop=step*p
+   if(!item.classList.contains('chosen')){
+    w.querySelector('.chosen')?.classList.remove('chosen')
+    item.classList.add('chosen')
+    w.setAttribute('aria-valuenow',vals[i]);w.setAttribute('aria-valuetext',item.textContent)
+   }
   })
-  field.value=vals.slice(0,3).map(fmt).join('-');if(k===3||vals[3]!==Number(time.value?time.value.slice(0,2):-1))time.value=vals[3]<0?'':fmt(vals[3])+':00';showZodiac()
+  field.value=vals.slice(0,3).map(fmt).join('-')
+  if(vals[3]!==Number(time.value?time.value.slice(0,2):-1))time.value=vals[3]<0?'':fmt(vals[3])+':00'
+  showZodiac()
  }
  update()
  ws.forEach((w,i)=>{
-  w.onscroll=()=>{let n=Math.round(w.scrollTop/34)+lo[i];if(n!==vals[i]){vals[i]=n;update(i)}}
-  w.onclick=e=>{if(e.target.hasAttribute('data-val')){vals[i]=+e.target.dataset.val;update()}}
-  w.onkeydown=e=>{if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End'].includes(e.key)){e.preventDefault();vals[i]+=({ArrowUp:-1,ArrowDown:1,PageUp:-10,PageDown:10,Home:-200,End:200})[e.key];update();if(i===3)update(i)}}
+  let timer,drag=null,skip=false,touching=false
+  const snap=()=>Math.max(lo[i],Math.min(upper(i),Math.round(w.scrollTop/step)+lo[i]))
+  function settle(){
+   if(!w.isConnected||drag||touching)return
+   const n=snap()
+   if(vals[i]!==n){vals[i]=n;update()}
+   if(Math.abs(w.scrollTop-step*(n-lo[i]))>1)w.scrollTop=step*(n-lo[i])
+   if(n!==settled[i]&&s.haptic&&!locked43()&&!document.hidden)buzz43(9,true)
+   settled[i]=n
+  }
+  function schedule(){clearTimeout(timer);if(!touching&&!drag)timer=setTimeout(settle,140)}
+  // A brief pause with the finger still down is not the end of the gesture.
+  w.addEventListener('touchstart',()=>{touching=true;clearTimeout(timer)},{passive:true})
+  for(const type of ['touchend','touchcancel'])w.addEventListener(type,e=>{
+   touching=!!e.targetTouches.length;schedule()
+  },{passive:true})
+  w.onscroll=()=>{
+   const n=snap()
+   if(n!==vals[i]){vals[i]=n;update()}
+   schedule()
+  }
+  function select(n){
+   const from=vals[i]
+   vals[i]=Math.max(lo[i],Math.min(upper(i),n))
+   update(i)
+   if(moves()&&Math.abs(from-vals[i])===1){
+    const p=vals[i]-lo[i]
+    for(const el of Array.from(w.children).slice(Math.max(0,p-2),p+3)){
+     el.firstElementChild.animate?.([{translate:'0 '+((vals[i]-from)*step)+'px'},{translate:'0 0'}],
+      {duration:165,easing:'cubic-bezier(.2,.72,.2,1)'})
+    }
+   }
+   schedule()
+  }
+  // Let the native scroll view handle touch inertia and trackpads. Add dragging for mice.
+  w.onpointerdown=e=>{
+   skip=false
+   if(e.pointerType!=='mouse'||e.button!==0||!e.isPrimary)return
+   drag={id:e.pointerId,y:e.clientY,pos:w.scrollTop,t:e.timeStamp,last:e.clientY,speed:0}
+   w.setPointerCapture(e.pointerId)
+  }
+  w.onpointermove=e=>{
+   if(!drag||drag.id!==e.pointerId)return
+   if(!skip&&Math.abs(drag.y-e.clientY)<4)return
+   skip=true;w.classList.add('drag61')
+   drag.speed=.55*drag.speed+.45*(drag.last-e.clientY)/Math.max(10,e.timeStamp-drag.t)
+   drag.last=e.clientY;drag.t=e.timeStamp
+   w.scrollTop=drag.pos+drag.y-e.clientY
+  }
+  w.onpointerup=w.onlostpointercapture=w.onpointercancel=e=>{
+   if(!drag||e.pointerId!==drag.id)return
+   const velocity=e.type==='pointerup'&&moves()&&e.timeStamp-drag.t<80?drag.speed:0
+   drag=null
+   if(skip){
+    const index=Math.round((w.scrollTop+Math.min(step*8,Math.max(-step*8,velocity*115)))/step)
+    w.classList.remove('drag61')
+    w.scrollTo({top:Math.max(0,Math.min(upper(i)-lo[i],index))*step,behavior:moves()?'smooth':'instant'})
+   }
+   schedule()
+  }
+  w.onclick=e=>{
+   if(skip||!e.detail)return
+   const y=e.clientY-w.getBoundingClientRect().top
+   select(lo[i]+Math.floor((w.scrollTop+y)/step)-1)
+  }
+  w.onkeydown=e=>{
+   const to={ArrowUp:vals[i]-1,ArrowDown:vals[i]+1,PageUp:vals[i]-10,PageDown:vals[i]+10,Home:lo[i],End:upper(i)}
+   if(Object.hasOwn(to,e.key)){e.preventDefault();select(to[e.key])}
+  }
  })
 }
 function init60(){
